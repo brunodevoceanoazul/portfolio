@@ -118,7 +118,7 @@ export const content = {
         "wtime",
         "w/time · Fidelidade e Customer Insights",
         "Dados · Implementação profissional",
-        "Na w/time, integrei equipes em projetos com a Vertem para La Moda, BASF/Conecta.ag e Aliansce Sonae, conectando análise de consumo, personas e regras de benefícios às decisões de produto. La Moda: participei com o time da Vertem da criação de planos de benefícios e cashback, avaliação de perfis, levantamento de personas com BI e desenho das jornadas de consumo e de ganhos a partir das compras. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback.",
+        "Na w/time, integrei equipes em projetos com a Vertem para La Moda, BASF/Conecta.ag e Aliansce Sonae, conectando análise de consumo, personas e regras de benefícios às decisões de produto. La Moda: participei com o time da Vertem da criação de planos de benefícios e cashback, avaliação de perfis, levantamento de personas com BI e desenho das jornadas de consumo e de ganhos a partir das compras. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback.",
         "SQL · Google BigQuery · Power BI · Customer Insights",
         "Trajetória e experiência"
       ],
@@ -196,7 +196,7 @@ export const content = {
       ],
       [
         "Aliansce Sonae",
-        "Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback.",
+        "Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback.",
         "https://allos.com.br/historia/",
         "História da Aliansce Sonae e ALLOS"
       ]
@@ -254,7 +254,7 @@ export const content = {
       ],
       [
         "wtime · Analista sênior de Customer Insights | 2022–2023",
-        "Na w/time, integrei equipes em projetos com a Vertem para La Moda, BASF/Conecta.ag e Aliansce Sonae, conectando análise de consumo, personas e regras de benefícios às decisões de produto. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback."
+        "Na w/time, integrei equipes em projetos com a Vertem para La Moda, BASF/Conecta.ag e Aliansce Sonae, conectando análise de consumo, personas e regras de benefícios às decisões de produto. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback."
       ],
       [
         "Levoo, Food Finder e Elaroye · Liderança técnica | 2019–2020",
@@ -352,7 +352,7 @@ export const content = {
         ],
         [
           "O que fiz com as equipes",
-          "La Moda: participei com o time da Vertem da criação de planos de benefícios e cashback, avaliação de perfis, levantamento de personas com BI e desenho das jornadas de consumo e de ganhos a partir das compras. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback."
+          "La Moda: participei com o time da Vertem da criação de planos de benefícios e cashback, avaliação de perfis, levantamento de personas com BI e desenho das jornadas de consumo e de ganhos a partir das compras. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback."
         ],
         [
           "Competências demonstradas",
@@ -469,7 +469,7 @@ export const content = {
         "wtime",
         "w/time · Loyalty & Customer Insights",
         "Data · Professional implementation",
-        "At w/time, I joined teams working with Vertem on projects for La Moda, BASF/Conecta.ag, and Aliansce Sonae, connecting consumer analysis, personas, and benefit rules with product decisions. La Moda: worked with the Vertem team on benefit and cashback plans, profile analysis, BI-informed personas, and purchase-to-reward journeys. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics.",
+        "At w/time, I joined teams working with Vertem on projects for La Moda, BASF/Conecta.ag, and Aliansce Sonae, connecting consumer analysis, personas, and benefit rules with product decisions. La Moda: worked with the Vertem team on benefit and cashback plans, profile analysis, BI-informed personas, and purchase-to-reward journeys. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics.",
         "SQL · Google BigQuery · Power BI · Customer Insights",
         "See professional experience"
       ],
@@ -547,7 +547,7 @@ export const content = {
       ],
       [
         "Aliansce Sonae",
-        "Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics.",
+        "Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics.",
         "https://allos.com.br/historia/",
         "Aliansce Sonae and ALLOS history"
       ]
@@ -605,7 +605,7 @@ export const content = {
       ],
       [
         "wtime · Senior Customer Insights Analyst | 2022–2023",
-        "At w/time, I joined teams working with Vertem on projects for La Moda, BASF/Conecta.ag, and Aliansce Sonae, connecting consumer analysis, personas, and benefit rules with product decisions. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics."
+        "At w/time, I joined teams working with Vertem on projects for La Moda, BASF/Conecta.ag, and Aliansce Sonae, connecting consumer analysis, personas, and benefit rules with product decisions. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics."
       ],
       [
         "Levoo, Food Finder, and Elaroye · Technical leadership | 2019–2020",
@@ -703,7 +703,7 @@ export const content = {
         ],
         [
           "Team contributions",
-          "La Moda: worked with the Vertem team on benefit and cashback plans, profile analysis, BI-informed personas, and purchase-to-reward journeys. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics."
+          "La Moda: worked with the Vertem team on benefit and cashback plans, profile analysis, BI-informed personas, and purchase-to-reward journeys. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics."
         ],
         [
           "Skills demonstrated",

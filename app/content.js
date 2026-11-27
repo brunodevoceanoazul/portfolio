@@ -27,41 +27,6 @@ export const sections = {
   }
 };
 
-export const sample = [
-  {
-    "month": "2026-01",
-    "requested": 120,
-    "completed": 87
-  },
-  {
-    "month": "2026-02",
-    "requested": 150,
-    "completed": 108
-  },
-  {
-    "month": "2026-03",
-    "requested": 164,
-    "completed": 128
-  },
-  {
-    "month": "2026-04",
-    "requested": 176,
-    "completed": 146
-  },
-  {
-    "month": "2026-05",
-    "requested": 189,
-    "completed": 157
-  },
-  {
-    "month": "2026-06",
-    "requested": 210,
-    "completed": 183
-  }
-];
-
-export const query = "SELECT month,\n       SUM(requested) AS requested,\n       SUM(completed) AS completed,\n       ROUND(100.0 * SUM(completed)\n         / NULLIF(SUM(requested), 0), 1) AS completion_pct\nFROM request_metrics\nGROUP BY month\nORDER BY month;";
-
 export const content = {
   "pt": {
     "lang": "pt-BR",
@@ -94,7 +59,7 @@ export const content = {
       [
         "data",
         "Para equipes de dados",
-        "Conheça meu trabalho com BigQuery e Power BI e explore uma amostra de análise em SQL."
+        "Conheça minha atuação em análise de consumo, personas e fidelidade com Google BigQuery e BI."
       ],
       [
         "freelance",
@@ -105,7 +70,7 @@ export const content = {
     "featured": "Produtos que ajudei a construir",
     "viewAll": "Ver todos os projetos",
     "trajectory": "Engenharia com contexto de negócio",
-    "bio": "Minha formação em Design de Jogos e Mídias Interativas me aproximou de sistemas interativos e experiência de uso. Trabalhei com integrações, equipes de software e dados antes de fundar a Oceano Azul. Hoje desenvolvo produtos de saúde, segurança pessoal e comunidades, combinando implementação com definição de prioridades.",
+    "bio": "Trabalhei com integrações, equipes de software e dados antes de fundar a Oceano Azul. Hoje desenvolvo produtos de saúde, segurança pessoal e comunidades, combinando implementação com definição de prioridades.",
     "closing": "Vamos conversar?",
     "projectsIntro": "Meu papel, a implementação e as ferramentas de cada produto. Os projetos públicos completos têm código, instruções de execução e referências de autoria.",
     "projectList": [
@@ -151,10 +116,10 @@ export const content = {
       ],
       [
         "wtime",
-        "Dashboards na wtime",
+        "w/time · Fidelidade e Customer Insights",
         "Dados · Implementação profissional",
-        "Construí dashboards de observabilidade e indicadores com BigQuery e Power BI durante minha atuação como analista sênior, entre 2022 e 2023.",
-        "SQL · BigQuery · Power BI",
+        "Na w/time, integrei equipes em projetos com a Vertem para La Moda, BASF/Conecta.ag e Aliansce Sonae, conectando análise de consumo, personas e regras de benefícios às decisões de produto. La Moda: participei com o time da Vertem da criação de planos de benefícios e cashback, avaliação de perfis, levantamento de personas com BI e desenho das jornadas de consumo e de ganhos a partir das compras. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback.",
+        "SQL · Google BigQuery · Power BI · Customer Insights",
         "Trajetória e experiência"
       ],
       [
@@ -214,33 +179,28 @@ export const content = {
         "Repositório histórico"
       ]
     ],
-    "dataIntro": "Análise de dados para investigar operações, acompanhar indicadores e transformar perguntas de produto em métricas que uma equipe consegue usar.",
+    "dataIntro": "Na w/time, integrei equipes em projetos com a Vertem para La Moda, BASF/Conecta.ag e Aliansce Sonae, conectando análise de consumo, personas e regras de benefícios às decisões de produto.",
     "dataWork": "Experiência e projetos",
     "dataCases": [
       [
-        "wtime · Customer Insights",
-        "Analista sênior entre 2022 e 2023. Trabalhei com indicadores de observabilidade e painéis em BigQuery e Power BI.",
-        "https://oceanoazul.dev.br/",
-        "Histórico profissional"
+        "La Moda",
+        "La Moda: participei com o time da Vertem da criação de planos de benefícios e cashback, avaliação de perfis, levantamento de personas com BI e desenho das jornadas de consumo e de ganhos a partir das compras.",
+        "https://lamoda.com.br/",
+        "Conhecer a La Moda"
       ],
       [
-        "Mapa de estoques do SUS",
-        "Protótipo que combinou informações de estoque, consumo e localização para visualizar risco de falta de medicamentos.",
-        "https://github.com/brunobisognidev/hacksus",
-        "Código histórico"
+        "BASF / Conecta.ag",
+        "BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público.",
+        "https://conecta.ag/",
+        "Conhecer o Conecta.ag"
+      ],
+      [
+        "Aliansce Sonae",
+        "Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback.",
+        "https://allos.com.br/historia/",
+        "História da Aliansce Sonae e ALLOS"
       ]
     ],
-    "sampleTitle": "Amostra de análise em SQL",
-    "sampleIntro": "Exemplo independente com dados fictícios. A pergunta é como a taxa de conclusão de solicitações mudou ao longo de seis meses.",
-    "sampleMethod": "A taxa divide solicitações concluídas pelo total recebido em cada mês. Para consolidar o período, divida a soma das concluídas pela soma das recebidas.",
-    "table": [
-      "Mês",
-      "Recebidas",
-      "Concluídas",
-      "Taxa"
-    ],
-    "download": "Baixar dados fictícios em CSV",
-    "sql": "Ver consulta SQL",
     "freelanceIntro": "Posso ajudar a organizar um produto que ainda está no papel ou assumir uma parte bem definida de uma entrega em andamento.",
     "services": [
       [
@@ -294,7 +254,7 @@ export const content = {
       ],
       [
         "wtime · Analista sênior de Customer Insights | 2022–2023",
-        "Construção de dashboards de observabilidade e indicadores com Power BI e BigQuery."
+        "Na w/time, integrei equipes em projetos com a Vertem para La Moda, BASF/Conecta.ag e Aliansce Sonae, conectando análise de consumo, personas e regras de benefícios às decisões de produto. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback."
       ],
       [
         "Levoo, Food Finder e Elaroye · Liderança técnica | 2019–2020",
@@ -305,7 +265,6 @@ export const content = {
     "education": "Formação selecionada",
     "qualifications": [
       "Formação Node.js · Rocketseat.",
-      "Bacharelado em Game and Interactive Media Design · Universidade Anhembi Morumbi | 2017–2020.",
       "Founder Institute · Programa de empreendedorismo e Advisor Lab."
     ],
     "print": "Imprimir ou salvar em PDF",
@@ -388,19 +347,37 @@ export const content = {
       ],
       "wtime": [
         [
-          "O que faz",
-          "Transforma dados operacionais em indicadores e dashboards de acompanhamento."
+          "Meu papel",
+          "Analista sênior de Customer Insights · 2022–2023"
         ],
         [
-          "O que construí",
-          "Dashboards de observabilidade e métricas durante minha atuação como analista sênior."
+          "O que fiz com as equipes",
+          "La Moda: participei com o time da Vertem da criação de planos de benefícios e cashback, avaliação de perfis, levantamento de personas com BI e desenho das jornadas de consumo e de ganhos a partir das compras. BASF / Conecta.ag: integrei o time desde o início do programa de fidelidade, trabalhando com Product Owners e Product Managers no entendimento dos fluxos de dados, personas e faixas de premiação conforme os gastos do público. Aliansce Sonae: participei da etapa alfa do aplicativo de fidelidade e da análise da base no Google BigQuery para selecionar os primeiros 1.000 usuários do piloto, incluindo Shopping Taboão e um shopping de Minas Gerais. Analisei valores totais de gastos e perfis de consumo, articulando análises quantitativas e qualitativas com a definição de benefícios, faixas de recompensa e mecânicas de cashback."
         ],
         [
           "Competências demonstradas",
-          "SQL, BigQuery, Power BI, definição de indicadores e visualização de dados."
+          "SQL e BigQuery, análise quantitativa e qualitativa de consumo, segmentação, personas com BI e jornadas de fidelidade, em colaboração com PO e PM."
         ]
       ]
-    }
+    },
+    "wtimeReferences": [
+      {
+        "label": "Vertem",
+        "url": "https://vertem.com/"
+      },
+      {
+        "label": "La Moda",
+        "url": "https://lamoda.com.br/"
+      },
+      {
+        "label": "BASF / Conecta.ag",
+        "url": "https://conecta.ag/"
+      },
+      {
+        "label": "Aliansce Sonae · história da ALLOS",
+        "url": "https://allos.com.br/historia/"
+      }
+    ]
   },
   "en": {
     "lang": "en",
@@ -433,7 +410,7 @@ export const content = {
       [
         "data",
         "For data teams",
-        "See my work with BigQuery and Power BI, and explore a sample SQL analysis."
+        "Explore my work in consumer analysis, personas, and loyalty with Google BigQuery and BI."
       ],
       [
         "freelance",
@@ -444,7 +421,7 @@ export const content = {
     "featured": "Products I helped build",
     "viewAll": "See all projects",
     "trajectory": "Engineering with business context",
-    "bio": "My degree in Game and Interactive Media Design shaped my approach to interactive systems and user experience. I worked on integrations, software teams, and data before founding Oceano Azul. Today I build products in healthcare, personal safety, and communities, combining implementation with delivery planning.",
+    "bio": "I worked on integrations, software teams, and data before founding Oceano Azul. Today I build products in healthcare, personal safety, and communities, combining implementation with delivery planning.",
     "closing": "Let’s talk",
     "projectsIntro": "My role, implementation scope, and tools for each product. Complete public projects include source code, setup instructions, and authorship references.",
     "projectList": [
@@ -490,10 +467,10 @@ export const content = {
       ],
       [
         "wtime",
-        "wtime dashboards",
+        "w/time · Loyalty & Customer Insights",
         "Data · Professional implementation",
-        "Built observability dashboards and metrics using BigQuery and Power BI as a senior analyst from 2022 to 2023.",
-        "SQL · BigQuery · Power BI",
+        "At w/time, I joined teams working with Vertem on projects for La Moda, BASF/Conecta.ag, and Aliansce Sonae, connecting consumer analysis, personas, and benefit rules with product decisions. La Moda: worked with the Vertem team on benefit and cashback plans, profile analysis, BI-informed personas, and purchase-to-reward journeys. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics.",
+        "SQL · Google BigQuery · Power BI · Customer Insights",
         "See professional experience"
       ],
       [
@@ -553,33 +530,28 @@ export const content = {
         "View the original repository"
       ]
     ],
-    "dataIntro": "I use data analysis to investigate operations, track performance, and turn product questions into metrics teams can act on.",
+    "dataIntro": "At w/time, I joined teams working with Vertem on projects for La Moda, BASF/Conecta.ag, and Aliansce Sonae, connecting consumer analysis, personas, and benefit rules with product decisions.",
     "dataWork": "Experience and projects",
     "dataCases": [
       [
-        "wtime · Customer Insights",
-        "Senior analyst from 2022 to 2023. Worked on observability metrics and dashboards with BigQuery and Power BI.",
-        "https://oceanoazul.dev.br/",
-        "See career background"
+        "La Moda",
+        "La Moda: worked with the Vertem team on benefit and cashback plans, profile analysis, BI-informed personas, and purchase-to-reward journeys.",
+        "https://lamoda.com.br/",
+        "Visit La Moda"
       ],
       [
-        "Public health stock map",
-        "A prototype that combined stock, consumption, and location data to visualize the risk of medication shortages.",
-        "https://github.com/brunobisognidev/hacksus",
-        "View the original code"
+        "BASF / Conecta.ag",
+        "BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers.",
+        "https://conecta.ag/",
+        "Visit Conecta.ag"
+      ],
+      [
+        "Aliansce Sonae",
+        "Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics.",
+        "https://allos.com.br/historia/",
+        "Aliansce Sonae and ALLOS history"
       ]
     ],
-    "sampleTitle": "SQL analysis sample",
-    "sampleIntro": "A standalone example with synthetic data. The question is how the request completion rate changed over six months.",
-    "sampleMethod": "The monthly rate divides completed requests by requests received. For the overall rate, divide total completions by total requests.",
-    "table": [
-      "Month",
-      "Received",
-      "Completed",
-      "Rate"
-    ],
-    "download": "Download the synthetic CSV",
-    "sql": "View SQL query",
     "freelanceIntro": "I can help shape an early product idea or take on a clearly scoped part of an existing project.",
     "services": [
       [
@@ -633,7 +605,7 @@ export const content = {
       ],
       [
         "wtime · Senior Customer Insights Analyst | 2022–2023",
-        "Built observability dashboards and metrics with Power BI and BigQuery."
+        "At w/time, I joined teams working with Vertem on projects for La Moda, BASF/Conecta.ag, and Aliansce Sonae, connecting consumer analysis, personas, and benefit rules with product decisions. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics."
       ],
       [
         "Levoo, Food Finder, and Elaroye · Technical leadership | 2019–2020",
@@ -644,7 +616,6 @@ export const content = {
     "education": "Selected education",
     "qualifications": [
       "Node.js training program · Rocketseat.",
-      "Bachelor’s degree in Game and Interactive Media Design · Universidade Anhembi Morumbi | 2017–2020.",
       "Founder Institute · Entrepreneurship program and Advisor Lab."
     ],
     "print": "Print or save as PDF",
@@ -727,19 +698,37 @@ export const content = {
       ],
       "wtime": [
         [
-          "What it does",
-          "Turns operational data into indicators and monitoring dashboards."
+          "My role",
+          "Senior Customer Insights Analyst · 2022–2023"
         ],
         [
-          "What I built",
-          "Observability dashboards and metrics in my senior analyst role."
+          "Team contributions",
+          "La Moda: worked with the Vertem team on benefit and cashback plans, profile analysis, BI-informed personas, and purchase-to-reward journeys. BASF / Conecta.ag: contributed from the start of the loyalty initiative, collaborating with Product Owners and Product Managers on data flows, personas, and spending-based reward tiers. Aliansce Sonae: contributed to the loyalty application’s alpha stage and analyzed consumer data in Google BigQuery to select the first 1,000 pilot users, including Shopping Taboão and a shopping center in Minas Gerais. Analyzed total spending and consumption profiles, combining quantitative and qualitative analysis to inform benefits, reward tiers, and cashback mechanics."
         ],
         [
-          "Engineering demonstrated",
-          "SQL, BigQuery, Power BI, metric definitions, and data visualization."
+          "Skills demonstrated",
+          "SQL and BigQuery, quantitative and qualitative consumer analysis, segmentation, BI-informed personas, and loyalty journeys, collaborating with POs and PMs."
         ]
       ]
-    }
+    },
+    "wtimeReferences": [
+      {
+        "label": "Vertem",
+        "url": "https://vertem.com/"
+      },
+      {
+        "label": "La Moda",
+        "url": "https://lamoda.com.br/"
+      },
+      {
+        "label": "BASF / Conecta.ag",
+        "url": "https://conecta.ag/"
+      },
+      {
+        "label": "Aliansce Sonae · ALLOS history",
+        "url": "https://allos.com.br/historia/"
+      }
+    ]
   }
 };
 

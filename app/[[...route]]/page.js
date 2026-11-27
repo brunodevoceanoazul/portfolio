@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { content, press, profiles, projectHref, query, sample, sections } from '../content.js';
+import { content, press, profiles, projectHref, sections } from '../content.js';
 import { PressVideo, PrintButton } from '../controls.js';
 
 const siteUrl = 'https://brunodevoceanoazul.github.io/portfolio';
@@ -118,6 +118,7 @@ function Project({ project, lang, compact = false }) {
       {content[lang].projectDetails?.[id] && <dl className="project-detail">
         {content[lang].projectDetails[id].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>}
+      {id === 'wtime' && <ul>{(content[lang].wtimeReferences || []).map(ref => <li key={ref.url}><a className="text-link" href={ref.url}>{ref.label} ↗</a></li>)}</ul>}
       <a className="text-link" href={projectHref(id)}>{link} <span aria-hidden="true">↗</span></a>
     </article>
   );
@@ -190,44 +191,16 @@ function Projects({ lang, copy }) {
 }
 
 function Data({ lang, copy }) {
-  const percentage = new Intl.NumberFormat(copy.lang, { style: 'percent', maximumFractionDigits: 1 });
-  const rate = row => row.completed / row.requested;
-  const csv = ['month,requested,completed', ...sample.map(row => [row.month, row.requested, row.completed].join(','))].join('\r\n');
-  const delta = (rate(sample.at(-1)) - rate(sample[0])) * 100;
-  const points = new Intl.NumberFormat(copy.lang, { maximumFractionDigits: 1 }).format(delta);
-  const finding = lang === 'en'
-    ? `The completion rate rose from ${percentage.format(rate(sample[0]))} to ${percentage.format(rate(sample.at(-1)))}, an increase of ${points} percentage points.`
-    : `A taxa de conclusão subiu de ${percentage.format(rate(sample[0]))} para ${percentage.format(rate(sample.at(-1)))}, um aumento de ${points} pontos percentuais.`;
   return (
     <div className="wrap content">
-      <PageHeading title={copy.nav.data} detail={copy.dataIntro} label="SQL · BigQuery · Power BI" />
+      <PageHeading title={copy.nav.data} detail={copy.dataIntro} label="SQL · Google BigQuery · BI" />
       <section className="section-tight">
-        <h2>{copy.dataWork}</h2>
+        <h2>{lang === 'pt' ? 'Fidelidade, cashback e padrões de consumo' : 'Loyalty, cashback, and consumption patterns'}</h2>
+        <p>{lang === 'pt' ? 'Na w/time, trabalhei com equipes da Vertem, PO e PM para conectar fluxos de dados, personas, jornadas de consumo e faixas de recompensa.' : 'At w/time, I worked with Vertem teams, POs, and PMs to connect data flows, personas, consumer journeys, and reward tiers.'}</p>
+        <p><a className="text-link" href="https://vertem.com/">Vertem ↗</a></p>
         <div className="cards">{copy.dataCases.map(([title, detail, url, link]) => (
           <article className="card" key={title}><h3>{title}</h3><p>{detail}</p><a className="text-link" href={url}>{link} ↗</a></article>
         ))}</div>
-      </section>
-      <section className="data-panel" aria-labelledby="sample">
-        <div className="data-summary">
-          <p className="eyebrow">{lang === 'en' ? 'Portfolio exercise · Synthetic data' : 'Exercício de portfólio · Dados fictícios'}</p>
-          <h2 id="sample">{copy.sampleTitle}</h2>
-          <p>{copy.sampleIntro}</p>
-          <p><strong>{finding}</strong></p>
-          <p>{copy.sampleMethod}</p>
-        </div>
-        <div className="table-wrap">
-          <table aria-label={copy.sampleTitle}>
-            <thead><tr>{copy.table.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-            <tbody>{sample.map(row => (
-              <tr key={row.month}>
-                <th scope="row">{row.month}</th><td>{row.requested}</td><td>{row.completed}</td>
-                <td><span className="bar" style={{ '--ratio': rate(row) }} aria-hidden="true" />{percentage.format(rate(row))}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
-        <details><summary>{copy.sql}</summary><pre><code>{query}</code></pre></details>
-        <a className="button button-light" href={'data:text/csv;charset=utf-8,' + encodeURIComponent(csv)} download="requests-synthetic.csv">{copy.download}</a>
       </section>
     </div>
   );

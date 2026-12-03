@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Radar Jurídico CNPJ">
+  <!-- paleta do produto (tokens.css): fundo #0e1413, acento #3fbf8f, âmbar #e0a64b -->
+  <rect width="160" height="160" rx="34" fill="#0e1413"/>
+  <!-- aneis do radar -->
+  <circle cx="80" cy="84" r="54" fill="none" stroke="#3fbf8f" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="80" cy="84" r="38" fill="none" stroke="#3fbf8f" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="80" cy="84" r="22" fill="none" stroke="#3fbf8f" stroke-opacity="0.65" stroke-width="2"/>
+  <!-- varredura do radar -->
+  <path d="M80 84 L80 26 A58 58 0 0 1 130 55 Z" fill="#3fbf8f" fill-opacity="0.25"/>
+  <line x1="80" y1="84" x2="130" y2="55" stroke="#6fd9b0" stroke-width="3" stroke-linecap="round"/>
+  <!-- balanca da justica estilizada no centro -->
+  <g stroke="#e6edea" stroke-width="4.5" stroke-linecap="round" fill="none">
+    <line x1="80" y1="62" x2="80" y2="104"/>
+    <line x1="58" y1="72" x2="102" y2="72"/>
+    <path d="M50 72 l8 16 a10 10 0 0 1 -16 0 Z" fill="#e6edea" stroke-width="3"/>
+    <path d="M110 72 l-8 16 a10 10 0 0 0 16 0 Z" fill="#e6edea" stroke-width="3"/>
+    <line x1="68" y1="104" x2="92" y2="104"/>
+  </g>
+  <!-- blips: processos detectados -->
+  <circle cx="113" cy="98" r="4" fill="#e0a64b"/>
+  <circle cx="52" cy="52" r="3" fill="#e0a64b"/>
+</svg>

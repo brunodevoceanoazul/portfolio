@@ -1,6 +1,15 @@
 export type Locale = "pt" | "en";
 export type Section =
-  "home" | "projects" | "data" | "freelance" | "press" | "resume" | "links";
+  | "home"
+  | "projects"
+  | "data"
+  | "freelance"
+  | "press"
+  | "resume"
+  | "links"
+  | "journey"
+  | "education"
+  | "demos";
 export const sections: Record<Locale, Record<Section, string>> = {
   pt: {
     home: "",
@@ -10,6 +19,9 @@ export const sections: Record<Locale, Record<Section, string>> = {
     press: "clipping",
     resume: "curriculo",
     links: "links",
+    journey: "trajetoria",
+    education: "formacao",
+    demos: "demonstracoes",
   },
   en: {
     home: "",
@@ -19,6 +31,9 @@ export const sections: Record<Locale, Record<Section, string>> = {
     press: "press",
     resume: "resume",
     links: "links",
+    journey: "journey",
+    education: "education",
+    demos: "demonstrations",
   },
 };
 export const links = {
@@ -215,7 +230,7 @@ export const cases: Record<Locale, CaseStudy[]> = {
         "Implementação de formulários por perfil profissional e regras configuráveis de permissão.",
         "Evolução do protótipo para o MVP e reconstrução do núcleo da aplicação para o piloto.",
         "Integração entre a API TypeScript/Fastify e o serviço de BI/RAG em Python/FastAPI.",
-        "Integração de autenticação com Neon e Better Auth, implementada e testada na aplicação.",
+        "Integração de autenticação com Better Auth e PostgreSQL/Neon, com acesso vinculado ao contexto de cliente e às permissões do domínio.",
         "Integração com a API da Groq e contabilização do consumo de tokens de entrada e saída por provedor e modelo.",
         "Correção de normalização de papéis na máquina de estados.",
         "Tratamento de transições concorrentes com transações e atualização condicional.",
@@ -280,7 +295,7 @@ export const cases: Record<Locale, CaseStudy[]> = {
         "Construção de produto em um contexto sensível.",
       ],
       outcome:
-        "Produto em evolução, com fluxos de plano de encontro e notificações implementados no repositório. A pesquisa com potenciais usuárias orientou a mudança de foco; o case preserva a atribuição da POC à DreamSquad e do desenvolvimento da aplicação à dupla.",
+        "Aplicação com planos de encontro, check-ins, rede de confiança e registro de eventos. A camada de aplicação coordena tarefas persistidas e novas tentativas para os avisos. Pesquisa com potenciais usuárias orientou o foco; a POC de IA e a infraestrutura inicial são atribuídas à DreamSquad, e a aplicação foi construída com Renan.",
       source: {
         label: "Relato público do produto",
         url: "https://www.linkedin.com/feed/update/urn:li:activity:7519461241631797248/",
@@ -455,7 +470,7 @@ const enCases: Omit<
       "Implemented professional-role forms and configurable permissions.",
       "Evolved the prototype into an MVP and rebuilt the application core for the pilot.",
       "Integrated the TypeScript/Fastify API with a separate Python/FastAPI BI/RAG service.",
-      "Implemented and tested Neon/Better Auth authentication in the application.",
+      "Integrated Better Auth with PostgreSQL/Neon, connecting access to tenant context and domain permissions.",
       "Integrated the Groq API and recorded input/output token usage by provider and model.",
       "Corrected role normalization in the state machine.",
       "Handled concurrent transitions through transactions and conditional updates.",
@@ -655,28 +670,123 @@ cases.en.push({
     },
   ],
 });
+cases.pt.push({
+  id: "radar",
+  client: "Radar Jurídico",
+  field: "Dados jurídicos · Produto & integrações",
+  title: "Transformar fontes diferentes em uma leitura com contexto.",
+  intro:
+    "Produto de consulta e acompanhamento de carteira jurídica. Minha contribuição é colaborativa em produto e integração das entregas, conectando necessidades de uso a dados, origem das informações e navegação.",
+  role: "Contribuição colaborativa · Produto e integração",
+  period: "2026",
+  status: "Aplicação em evolução · case colaborativo",
+  kind: "evolving",
+  stack: [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "Alembic",
+    "PostgreSQL",
+    "React",
+    "TypeScript",
+    "Vite",
+  ],
+  problem:
+    "Organizar informações de fontes diferentes para que uma carteira possa ser consultada, filtrada e compreendida sem esconder a origem ou as lacunas dos dados.",
+  contribution: [
+    "Colaboração no entendimento do produto e na integração das entregas do time.",
+    "Conexão entre consultas, organização de carteira, dossiês e leitura das informações.",
+    "O código revisado reúne API FastAPI, persistência SQLAlchemy/PostgreSQL e frontend React/Vite. A implementação técnica é apresentada como trabalho de equipe.",
+  ],
+  decisions: [
+    "Normalizar respostas de provedores para sustentar uma interface de leitura consistente.",
+    "Manter origem e contexto dos dados visíveis na leitura do produto.",
+    "Distinguir informação ausente de um valor zero para evitar interpretações incorretas.",
+  ],
+  learning: [
+    "Contratos de integração e organização de dados heterogêneos.",
+    "Modelagem relacional e evolução de esquema com migrações.",
+    "Colaboração entre produto e engenharia para tornar dados compreensíveis.",
+  ],
+  outcome:
+    "A revisão do repositório identificou carteira, dossiê, filtros e rastreabilidade de consultas. A demonstração do portfólio é independente, com empresas e registros inventados; não consulta provedores reais nem faz avaliação jurídica.",
+  source: {
+    label: "Trajetória e contexto profissional",
+    url: "https://www.linkedin.com/in/brunobisogni/",
+  },
+  visual: "data",
+});
+cases.en.push({
+  id: "radar",
+  client: "Radar Jurídico",
+  field: "Legal data · Product & integrations",
+  title: "Turn different sources into a contextual view.",
+  intro:
+    "A legal-portfolio lookup and monitoring product. My contribution is collaborative product work and integration of team deliveries, connecting user needs with data, provenance and navigation.",
+  role: "Collaborative contribution · Product and integration",
+  period: "2026",
+  status: "Evolving application · collaborative case",
+  kind: "evolving",
+  stack: [
+    "Python",
+    "FastAPI",
+    "SQLAlchemy",
+    "Alembic",
+    "PostgreSQL",
+    "React",
+    "TypeScript",
+    "Vite",
+  ],
+  problem:
+    "Organize different information sources so a portfolio can be searched, filtered and understood while keeping provenance and data gaps visible.",
+  contribution: [
+    "Collaborated on product understanding and integration of team deliveries.",
+    "Connected lookup flows, portfolio organization, dossiers and information interpretation.",
+    "The reviewed code combines a FastAPI API, SQLAlchemy/PostgreSQL persistence and a React/Vite frontend. Technical implementation is presented as team work.",
+  ],
+  decisions: [
+    "Normalize provider responses to support a consistent reading interface.",
+    "Keep data provenance and context visible.",
+    "Distinguish missing information from a zero value to avoid misleading interpretations.",
+  ],
+  learning: [
+    "Integration contracts and heterogeneous-data organization.",
+    "Relational modeling and schema evolution through migrations.",
+    "Product/engineering collaboration to make data understandable.",
+  ],
+  outcome:
+    "Repository review identified portfolio, dossier, filtering and lookup traceability features. The portfolio demonstration is independent, with invented companies and records; it does not query real providers or provide legal assessments.",
+  source: {
+    label: "Professional background and context",
+    url: "https://www.linkedin.com/in/brunobisogni/",
+  },
+  visual: "data",
+});
 export const copy = {
   pt: {
     nav: {
       projects: "Cases",
-      press: "Trajetória",
+      press: "Prêmios e imprensa",
       resume: "Currículo",
       links: "Links e contato",
+      journey: "Minha história",
+      education: "Formação",
+      demos: "Demonstrações",
       freelance: "Vamos trabalhar juntos",
       data: "Dados",
     },
     skip: "Ir para o conteúdo",
     eyebrow: "Tech Lead · Desenvolvedor Full Stack Sênior",
-    headline: ["Tecnologia feita", "com contexto.", "E propósito."],
+    headline: ["Lidero times.", "Construo software.", "Conecto contextos."],
     intro:
-      "Sou Bruno Bisogni. Transformo regras de negócio em aplicações, APIs e fluxos de dados. Conecto desenvolvimento full stack e liderança técnica para construir produtos com contexto, responsabilidade e propósito.",
+      "Sou Bruno Bisogni. Minha trajetória conecta suporte, negócios, dados e engenharia. Construo produtos e conduzo entregas com uma pergunta em mente: como a tecnologia pode fazer sentido para quem precisa dela?",
     cta: "Conheça meu trabalho",
     secondary: "Meu currículo",
     location: "Campinas, Brasil · Português e inglês",
     available: "Disponível para vagas híbridas e presenciais",
-    selected: "Trabalho que conta uma história.",
+    selected: "Projetos com identidade. Decisões com contexto.",
     selectedIntro:
-      "Integrações, dados e produtos. Cada case mostra o desafio, meu papel e o que essa experiência me ensinou a construir melhor.",
+      "Entre no produto por uma demonstração e depois entenda o desafio, minha contribuição e as escolhas técnicas que sustentaram a entrega.",
     viewCase: "Explorar o case",
     all: "Todos os cases",
     delivery: "Experiência em entregas profissionais",
@@ -755,24 +865,27 @@ export const copy = {
   en: {
     nav: {
       projects: "Case studies",
-      press: "Journey",
+      press: "Awards & press",
       resume: "Résumé",
       links: "Links & contact",
+      journey: "My story",
+      education: "Education",
+      demos: "Demonstrations",
       freelance: "Work with me",
       data: "Data",
     },
     skip: "Skip to content",
     eyebrow: "Tech Lead · Senior Full Stack Developer",
-    headline: ["Technology built", "with context.", "And purpose."],
+    headline: ["I lead teams.", "Build software.", "Connect contexts."],
     intro:
-      "I’m Bruno Bisogni. I turn business requirements into applications, APIs and data workflows. I connect full stack development with technical leadership to build products with context, accountability and purpose.",
+      "I’m Bruno Bisogni. My career connects support, business, data and engineering. I build products and lead delivery around one question: how can technology make sense for the people who need it?",
     cta: "Explore my work",
     secondary: "My résumé",
     location: "Campinas, Brazil · Portuguese and English",
     available: "Open to hybrid and on-site opportunities",
-    selected: "Work that tells a story.",
+    selected: "Products with identity. Decisions with context.",
     selectedIntro:
-      "Integrations, data, and products. Each case explains the challenge, my role, and what the experience taught me to build better.",
+      "Explore a product demonstration, then understand the challenge, my contribution and the engineering choices behind delivery.",
     viewCase: "Explore case study",
     all: "All case studies",
     delivery: "Professional delivery experience",

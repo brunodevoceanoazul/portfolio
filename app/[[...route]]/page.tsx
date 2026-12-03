@@ -17,6 +17,15 @@ import {
 import { press, resume } from "../history";
 import { evolution } from "../evolution";
 import { CaseIndex, PressVideo, PrintButton } from "../controls";
+import {
+  narrative,
+  educationTracks,
+  recognitions,
+  projectIdentity,
+} from "../narrative";
+import { DemoExperience, type DemoId } from "../demos";
+const demoIds = ["periscopio", "iris", "radar"] as const;
+const demoUrl = (lang: Locale, id: string) => `${base}/${lang}/demo/${id}/`;
 
 const site = "https://brunodevoceanoazul.github.io/portfolio";
 type PageParams = { params: Promise<{ route?: string[] }> };
@@ -24,17 +33,24 @@ function resolve(route: string[] = []) {
   const [language = "pt", segment = "", id] = route;
   if (language !== "pt" && language !== "en") notFound();
   const lang: Locale = language;
+  if (segment === "demo" && route.length === 3 && demoIds.some((x) => x === id))
+    return {
+      lang,
+      section: "demos" as Section,
+      study: undefined,
+      demoId: id as DemoId,
+    };
   if (segment === "cases" && route.length === 3) {
     const study = cases[lang].find((item) => item.id === id);
     if (!study) notFound();
-    return { lang, section: "projects" as Section, study };
+    return { lang, section: "projects" as Section, study, demoId: undefined };
   }
   if (route.length > 2) notFound();
   const section = (Object.keys(sections[lang]) as Section[]).find(
     (key) => sections[lang][key] === segment,
   );
   if (!section) notFound();
-  return { lang, section, study: undefined };
+  return { lang, section, study: undefined, demoId: undefined };
 }
 export function generateStaticParams() {
   return [
@@ -44,30 +60,43 @@ export function generateStaticParams() {
         route: s ? [lang, s] : [lang],
       })),
       ...cases[lang].map((item) => ({ route: [lang, "cases", item.id] })),
+      ...demoIds.map((id) => ({ route: [lang, "demo", id] })),
     ]),
   ];
 }
 export async function generateMetadata({
   params,
 }: PageParams): Promise<Metadata> {
-  const { lang, section, study } = resolve((await params).route);
+  const { lang, section, study, demoId } = resolve((await params).route);
   const c = copy[lang];
-  const title = study
-    ? `${study.client} — ${study.title} | Bruno Bisogni`
-    : section === "home"
-      ? `Bruno Bisogni · ${c.eyebrow}`
-      : `${c.nav[section]} · Bruno Bisogni`;
+  const title = demoId
+    ? `${cases[lang].find((x) => x.id === demoId)!.client} · ${lang === "pt" ? "Demonstração navegável" : "Interactive demonstration"} | Bruno Bisogni`
+    : study
+      ? `${study.client} — ${study.title} | Bruno Bisogni`
+      : section === "home"
+        ? `Bruno Bisogni · ${c.eyebrow}`
+        : `${c.nav[section]} · Bruno Bisogni`;
   const description =
     study?.intro ||
-    (section === "resume"
-      ? resume[lang].summary
-      : section === "projects"
-        ? c.caseIntro
-        : c.intro);
+    (demoId
+      ? lang === "pt"
+        ? `Explore ${cases[lang].find((x) => x.id === demoId)!.client} em uma demonstração independente com dados fictícios. Conheça os fluxos e a contribuição técnica de Bruno Bisogni.`
+        : `Explore ${cases[lang].find((x) => x.id === demoId)!.client} through an independent demonstration with synthetic data and learn about Bruno Bisogni's engineering contribution.`
+      : section === "journey"
+        ? narrative[lang].introduction
+        : section === "education"
+          ? narrative[lang].educationIntro
+          : section === "resume"
+            ? resume[lang].summary
+            : section === "projects"
+              ? c.caseIntro
+              : c.intro);
   const routeFor = (language: Locale) =>
-    study
-      ? `/${language}/cases/${study.id}/`
-      : `/${language}/${sections[language][section] ? sections[language][section] + "/" : ""}`;
+    demoId
+      ? `/${language}/demo/${demoId}/`
+      : study
+        ? `/${language}/cases/${study.id}/`
+        : `/${language}/${sections[language][section] ? sections[language][section] + "/" : ""}`;
   return {
     metadataBase: new URL(site),
     title,
@@ -86,7 +115,7 @@ export async function generateMetadata({
       url: site + routeFor(lang),
       type: "website",
       images: [
-        { url: site + "/images/bruno-bisogni.jpg", alt: "Bruno Bisogni" },
+        { url: site + "/images/bruno-palestra.png", alt: "Bruno Bisogni" },
       ],
     },
     twitter: { card: "summary_large_image", title, description },
@@ -97,13 +126,21 @@ function Header({
   lang,
   section,
   study,
+  demoId,
 }: {
   lang: Locale;
   section: Section;
   study?: CaseStudy;
+  demoId?: DemoId;
 }) {
   const c = copy[lang];
-  const nav = ["projects", "press", "resume", "freelance"] as const;
+  const nav = [
+    "projects",
+    "journey",
+    "education",
+    "resume",
+    "freelance",
+  ] as const;
   return (
     <header className="site-header screen-only">
       <div className="shell flex min-h-22 items-center justify-between gap-4">
@@ -111,9 +148,13 @@ function Header({
           className="flex items-center gap-3 font-bold tracking-tight"
           href={url(lang)}
         >
-          <span className="brand-mark" aria-hidden="true">
-            b.
-          </span>
+          <img
+            className="brand-symbol"
+            src={asset("favicon.svg")}
+            width="44"
+            height="44"
+            alt=""
+          />
           <span>
             Bruno Bisogni
             <span className="mt-0.5 block text-[10px] font-medium tracking-[0.15em] text-muted">
@@ -145,7 +186,11 @@ function Header({
               <a
                 key={language}
                 href={
-                  study ? caseUrl(language, study.id) : url(language, section)
+                  demoId
+                    ? demoUrl(language, demoId)
+                    : study
+                      ? caseUrl(language, study.id)
+                      : url(language, section)
                 }
                 hrefLang={language === "pt" ? "pt-BR" : "en"}
                 lang={language === "pt" ? "pt-BR" : "en"}
@@ -183,195 +228,75 @@ function Visual({
   study: CaseStudy;
   large?: boolean;
 }) {
+  const identity = projectIdentity[study.id];
   return (
     <div
-      className={`case-art art-${study.visual} ${large ? "art-large" : ""}`}
-      aria-hidden="true"
+      className={`project-visual project-${study.id} ${large ? "project-visual-large" : ""}`}
+      style={{ background: identity?.background || "#e7dcc9" }}
     >
-      <span className="art-label">{study.client}</span>
-      <svg viewBox="0 0 600 340" fill="none" className="h-full w-full">
-        <defs>
-          <pattern
-            id={`grid-${study.id}`}
-            width="32"
-            height="32"
-            patternUnits="userSpaceOnUse"
-          >
-            <path
-              d="M32 0H0V32"
-              stroke="currentColor"
-              strokeWidth=".5"
-              opacity=".13"
-            />
-          </pattern>
-        </defs>
-        <rect width="600" height="340" fill={`url(#grid-${study.id})`} />
-        {study.visual === "data" ? (
-          <>
-            <path
-              d="M100 260H500M100 260V85"
-              stroke="currentColor"
-              opacity=".3"
-            />
-            {[90, 130, 108, 178, 155, 216].map((h, i) => (
-              <rect
-                key={i}
-                x={135 + i * 55}
-                y={260 - h}
-                width="30"
-                height={h}
-                rx="3"
-                fill="currentColor"
-                opacity={0.2 + i * 0.12}
-              />
-            ))}
-            <path
-              d="M145 155L200 170L255 120L310 142L365 76L420 94L465 52"
-              stroke="currentColor"
-              strokeWidth="3"
-            />
-          </>
-        ) : study.visual === "integration" ? (
-          <>
-            <rect
-              x="72"
-              y="110"
-              width="132"
-              height="120"
-              rx="18"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <rect
-              x="396"
-              y="110"
-              width="132"
-              height="120"
-              rx="18"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <path
-              d="M204 145H396M204 195H396M380 133L396 145L380 157M220 183L204 195L220 207"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <circle
-              cx="300"
-              cy="170"
-              r="48"
-              fill="var(--art-bg)"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <path
-              d="M284 170H316M300 154V186"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-          </>
-        ) : study.visual === "workflow" ? (
-          <>
-            <path d="M120 170H480" stroke="currentColor" strokeWidth="2" />
-            {[120, 300, 480].map((x, i) => (
-              <g key={x}>
-                <rect
-                  x={x - 43}
-                  y="127"
-                  width="86"
-                  height="86"
-                  rx="20"
-                  fill="var(--art-bg)"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-                <path
-                  d={`M${x - 13} 170l9 9 19-20`}
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                />
-                <text
-                  x={x}
-                  y="250"
-                  textAnchor="middle"
-                  fill="currentColor"
-                  fontSize="12"
-                  fontFamily="monospace"
-                >
-                  0{i + 1}
-                </text>
-              </g>
-            ))}
-          </>
-        ) : (
-          <>
-            <circle
-              cx="300"
-              cy="170"
-              r="92"
-              stroke="currentColor"
-              opacity=".25"
-            />
-            <circle
-              cx="300"
-              cy="170"
-              r="132"
-              stroke="currentColor"
-              opacity=".15"
-            />
-            {[
-              [300, 65],
-              [395, 120],
-              [395, 220],
-              [300, 275],
-              [205, 220],
-              [205, 120],
-            ].map(([x, y]) => (
-              <g key={`${x}-${y}`}>
-                <path
-                  d={`M300 170L${x} ${y}`}
-                  stroke="currentColor"
-                  opacity=".35"
-                />
-                <circle
-                  cx={x}
-                  cy={y}
-                  r="13"
-                  fill="var(--art-bg)"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                />
-              </g>
-            ))}
-            <circle cx="300" cy="170" r="35" fill="currentColor" />
-            <circle cx="300" cy="170" r="9" fill="var(--art-bg)" />
-          </>
-        )}
-      </svg>
-      <span className="art-caption">{study.stack.slice(0, 3).join(" / ")}</span>
+      {identity?.image ? (
+        <img
+          src={asset(identity.image)}
+          alt={study.client}
+          width="500"
+          height="280"
+          loading="lazy"
+        />
+      ) : (
+        <span className="project-wordmark">
+          {identity?.name || study.client}
+        </span>
+      )}
+      {study.id === "hivium" && (
+        <img
+          className="socio-secondary-logo"
+          src={asset("projects/socio-tabuleiro.png")}
+          alt="Sócio do Tabuleiro"
+          width="200"
+          height="240"
+          loading="lazy"
+        />
+      )}
     </div>
   );
 }
 function StudyCard({ study, lang }: { study: CaseStudy; lang: Locale }) {
+  const hasDemo = demoIds.some((x) => x === study.id);
   return (
-    <a href={caseUrl(lang, study.id)} className="study-card group">
-      <Visual study={study} />
-      <div className="flex items-start justify-between gap-4 pt-6">
-        <div>
-          <p className="label text-ocean">{study.field}</p>
-          <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            {study.client}
-          </h3>
+    <article className={`product-card product-card-${study.id}`}>
+      <a
+        href={caseUrl(lang, study.id)}
+        aria-label={`${lang === "pt" ? "Conhecer" : "Explore"} ${study.client}`}
+      >
+        <Visual study={study} />
+      </a>
+      <div className="product-card-copy">
+        <p className="label text-ocean">{study.field}</p>
+        <h3>
+          <a href={caseUrl(lang, study.id)}>{study.client}</a>
+        </h3>
+        <p>{study.intro}</p>
+        <p className="product-period">
+          {study.period} · {study.status}
+        </p>
+        <div className="product-actions">
+          {hasDemo && (
+            <a className="btn" href={demoUrl(lang, study.id)}>
+              {lang === "pt"
+                ? "Explorar demonstração"
+                : "Explore demonstration"}{" "}
+              ↗
+            </a>
+          )}
+          <a className="text-link" href={caseUrl(lang, study.id)}>
+            {lang === "pt"
+              ? "Decisões e contribuição"
+              : "Decisions & contribution"}{" "}
+            →
+          </a>
         </div>
-        <span className="arrow-circle" aria-hidden="true">
-          ↗
-        </span>
       </div>
-      <p className="mt-3 max-w-xl text-muted">{study.intro}</p>
-      <p className="mt-5 text-xs font-medium text-muted">
-        {study.period} <span className="mx-2 opacity-40">/</span> {study.status}
-      </p>
-    </a>
+    </article>
   );
 }
 function Ecosystem({ lang }: { lang: Locale }) {
@@ -444,87 +369,91 @@ function Ecosystem({ lang }: { lang: Locale }) {
   );
 }
 function Home({ lang }: { lang: Locale }) {
-  const c = copy[lang];
+  const c = copy[lang],
+    n = narrative[lang],
+    pt = lang === "pt";
   return (
     <>
-      <section className="shell hero-grid">
-        <div className="py-9 md:py-14">
-          <p className="label flex items-center gap-3 text-muted">
-            <span className="h-2 w-2 rounded-full bg-ocean" />
-            {c.eyebrow}
+      <section className="shell green-hero">
+        <div className="hero-copy">
+          <p className="label text-ocean">
+            {pt
+              ? "Bruno Bisogni / Tecnologia, produto e pessoas"
+              : "Bruno Bisogni / Technology, product and people"}
           </p>
-          <h1 className="hero-title mt-9">
+          <h1>
             {c.headline[0]}
             <br />
             {c.headline[1]}
             <br />
-            <span className="text-ocean">{c.headline[2]}</span>
+            <em>{c.headline[2]}</em>
           </h1>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-muted">
-            {c.intro}
+          <p className="hero-lede">{c.intro}</p>
+          <p className="hero-role">
+            Tech Lead ·{" "}
+            {pt
+              ? "Desenvolvedor Full Stack Sênior"
+              : "Senior Full Stack Developer"}
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-7">
-            <a className="btn" href={url(lang, "projects")}>
-              {c.cta}
-              <span aria-hidden="true">↗</span>
+          <div className="hero-actions">
+            <a href={url(lang, "demos")} className="btn">
+              {pt ? "Explore os produtos" : "Explore the products"} ↗
             </a>
-            <a className="text-link" href={url(lang, "resume")}>
-              {c.secondary}
-              <span aria-hidden="true">↗</span>
+            <a href={url(lang, "journey")} className="text-link">
+              {pt ? "Conheça minha história" : "Read my story"} →
             </a>
           </div>
-          <p className="mt-12 text-xs text-muted">{c.location}</p>
+          <p className="hero-caption">
+            Campinas, SP ·{" "}
+            {pt
+              ? "Português e inglês fluente"
+              : "Portuguese and fluent English"}
+          </p>
         </div>
-        <figure className="portrait-panel">
+        <figure className="hero-photo">
           <img
-            src={asset("images/bruno-bisogni.jpg")}
-            alt="Bruno Bisogni"
-            width="640"
-            height="800"
+            src={asset("images/bruno-palestra.png")}
+            alt={
+              pt
+                ? "Bruno Bisogni apresentando uma ideia, com microfone e controle de apresentação"
+                : "Bruno Bisogni presenting an idea with a microphone and presentation remote"
+            }
+            width="3873"
+            height="2581"
             fetchPriority="high"
-            className="h-full w-full object-cover object-top"
           />
           <figcaption>
-            <span className="label">Bruno Bisogni</span>
-            <span className="mt-2 block text-2xl font-semibold tracking-tight">
-              Backend. Full stack.
-              <br />
-              Tech lead.
+            <span>
+              {pt
+                ? "Engenharia com repertório de negócio."
+                : "Engineering with business perspective."}
+            </span>
+            <span>
+              {pt
+                ? "Liderança próxima de quem usa."
+                : "Leadership close to the people using it."}
             </span>
           </figcaption>
-          <span className="portrait-index" aria-hidden="true">
-            01 / PORTFOLIO
-          </span>
         </figure>
       </section>
-      <div className="border-y border-line">
-        <div className="shell flex flex-wrap items-center justify-between gap-5 py-6">
-          <p className="flex items-center gap-3 text-sm">
-            <span className="availability-dot" />
-            {c.available}
-          </p>
-          <p className="text-sm text-muted">
-            TypeScript <span className="mx-2 text-line">/</span> Node.js{" "}
-            <span className="mx-2 text-line">/</span> Python{" "}
-            <span className="mx-2 text-line">/</span> SQL
-          </p>
+      <div className="expertise-ribbon">
+        <div className="shell">
+          <span>{pt ? "APIs & arquitetura" : "APIs & architecture"}</span>
+          <span>Full stack</span>
+          <span>{pt ? "Dados & decisões" : "Data & decisions"}</span>
+          <span>{pt ? "Liderança técnica" : "Technical leadership"}</span>
         </div>
       </div>
       <section className="shell section-space">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="label mb-4 text-ocean">
-              {lang === "pt" ? "Seleção de trabalho" : "Selected work"}
-            </p>
-            <h2 className="section-title max-w-2xl">{c.selected}</h2>
-            <p className="mt-5 max-w-2xl text-muted">{c.selectedIntro}</p>
-          </div>
-          <a className="text-link" href={url(lang, "projects")}>
-            {c.all} ↗
-          </a>
+        <div className="section-intro">
+          <p className="label text-ocean">
+            {pt ? "Ecossistema de projetos" : "Product ecosystem"}
+          </p>
+          <h2 className="section-title">{c.selected}</h2>
+          <p>{c.selectedIntro}</p>
         </div>
-        <div className="grid gap-12 md:grid-cols-2">
-          {["periscopio", "iris", "wtime", "like-a-bus"].map((id) => (
+        <div className="product-grid">
+          {["periscopio", "iris", "radar", "hivium"].map((id) => (
             <StudyCard
               key={id}
               study={cases[lang].find((x) => x.id === id)!}
@@ -532,50 +461,249 @@ function Home({ lang }: { lang: Locale }) {
             />
           ))}
         </div>
-        <div className="mt-12 grid items-center gap-8 rounded-2xl bg-surface p-7 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
+        <a className="text-link mt-10 inline-flex" href={url(lang, "projects")}>
+          {pt
+            ? "Ver também Vertem, Like a Bus, Levoo e Food Finder"
+            : "Also explore Vertem, Like a Bus, Levoo and Food Finder"}{" "}
+          →
+        </a>
+      </section>
+      <section className="story-home">
+        <div className="shell story-home-grid">
           <div>
             <p className="label text-ocean">
-              {lang === "pt"
-                ? "Engenharia em profundidade"
-                : "Engineering in depth"}
+              {pt
+                ? "O fio que conecta minha carreira"
+                : "The thread connecting my career"}
             </p>
-            <h3 className="mt-5 text-3xl font-semibold tracking-tight">
-              Periscópio
-            </h3>
-            <p className="mt-4 text-muted">
-              {lang === "pt"
-                ? "Máquina de estados, permissões e concorrência: um case de implementação em saúde e educação."
-                : "State machines, permissions, and concurrency: an implementation case in healthcare and education."}
-            </p>
-            <p className="mt-4 text-xs text-muted">{cases[lang][3].status}</p>
-            <a className="text-link mt-7" href={caseUrl(lang, "periscopio")}>
-              {c.viewCase} ↗
+            <h2 className="section-title mt-5">
+              {pt
+                ? "Antes do código, existe um contexto."
+                : "Before the code, there is a context."}
+            </h2>
+            <a
+              className="text-link mt-8 inline-flex"
+              href={url(lang, "journey")}
+            >
+              {pt ? "Percorra minha trajetória" : "Explore my career journey"} →
             </a>
           </div>
-          <Visual study={cases[lang][3]} />
+          <div>
+            <p className="story-lead">{n.lead}</p>
+            <div className="career-thread">
+              {n.chapters.map((ch) => (
+                <a key={ch.period} href={caseUrl(lang, ch.case)}>
+                  <span>{ch.period}</span>
+                  <strong>{ch.title}</strong>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
-      <section className="border-y border-line bg-surface/50">
-        <div className="shell section-space">
-          <div className="grid gap-10 lg:grid-cols-2">
-            <h2 className="section-title">{c.approach}</h2>
-            <p className="max-w-xl text-lg leading-8 text-muted">
-              {c.approachText}
-            </p>
+      <section className="shell section-space human-home">
+        <div>
+          <p className="label text-ocean">
+            {pt
+              ? "Engenharia + gestão + escuta"
+              : "Engineering + management + listening"}
+          </p>
+          <h2 className="section-title mt-5">{n.humanTitle}</h2>
+        </div>
+        <div>
+          <p className="text-lg leading-8 text-muted">{n.human}</p>
+          <a
+            href={url(lang, "education")}
+            className="text-link mt-7 inline-flex"
+          >
+            {pt
+              ? "Formação e aprendizado aplicado"
+              : "Education and applied learning"}{" "}
+            →
+          </a>
+        </div>
+      </section>
+      <section className="shell recognition-feature">
+        <div>
+          <p className="label text-ocean">Hack in Sampa 3 / 2019</p>
+          <h2 className="section-title mt-5">
+            {pt
+              ? "Um protótipo. Uma equipe. Primeiro lugar."
+              : "A prototype. A team. First place."}
+          </h2>
+          <p>
+            {pt
+              ? "No Like a Bus, conectei backend C# e contagem de pessoas em Python para uma demonstração de lotação de ônibus. A premiação ficou registrada pela TV Câmara SP."
+              : "At Like a Bus, I connected a C# backend with Python people counting for a bus-occupancy demonstration. TV Câmara SP documented the team award."}
+          </p>
+          <div className="product-actions">
+            <a href={caseUrl(lang, "like-a-bus")} className="text-link">
+              {pt ? "Conhecer a contribuição" : "Explore the contribution"} →
+            </a>
+            <a href={url(lang, "press")} className="text-link">
+              {pt
+                ? "Prêmios, matérias e registros"
+                : "Awards, reports and records"}{" "}
+              ↗
+            </a>
           </div>
-          <ol className="mt-14 grid gap-8 md:grid-cols-3">
-            {c.principles.map(([title, detail], i) => (
-              <li key={title} className="border-t border-line pt-6">
-                <span className="label text-ocean">0{i + 1}</span>
-                <h3 className="mt-6 text-xl font-semibold">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{detail}</p>
-              </li>
-            ))}
-          </ol>
+        </div>
+        <div className="award-block">
+          <span>01</span>
+          <strong>Like a Bus</strong>
+          <p>Hack in Sampa 3</p>
+          <small>
+            {pt ? "Prêmio de equipe · protótipo" : "Team award · prototype"}
+          </small>
         </div>
       </section>
       <Ecosystem lang={lang} />
     </>
+  );
+}
+function Journey({ lang }: { lang: Locale }) {
+  const n = narrative[lang],
+    pt = lang === "pt";
+  return (
+    <article className="shell pb-24">
+      <Heading
+        label={pt ? "Minha trajetória" : "My career journey"}
+        title={n.title}
+        intro={n.introduction}
+      />
+      <p className="journey-opening">{n.lead}</p>
+      <ol className="journey-chapters">
+        {n.chapters.map((ch, i) => (
+          <li key={ch.period}>
+            <div className="journey-date">
+              <span>0{i + 1}</span>
+              <time>{ch.period}</time>
+            </div>
+            <div>
+              <h2>{ch.title}</h2>
+              <p>{ch.text}</p>
+              <p className="journey-bridge">{ch.bridge}</p>
+              <a href={caseUrl(lang, ch.case)} className="text-link">
+                {pt
+                  ? "Conecte esse aprendizado a um projeto"
+                  : "Connect this lesson to a project"}{" "}
+                →
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <section className="human-statement">
+        <p className="label text-ocean">
+          {pt ? "Um repertório em construção" : "An evolving perspective"}
+        </p>
+        <h2>{n.humanTitle}</h2>
+        <p>{n.human}</p>
+        <p>{n.leadership}</p>
+        <a href={url(lang, "resume")} className="text-link">
+          {pt ? "Ver o currículo completo" : "Read the complete résumé"} →
+        </a>
+      </section>
+    </article>
+  );
+}
+function Education({ lang }: { lang: Locale }) {
+  const n = narrative[lang],
+    pt = lang === "pt";
+  return (
+    <section className="shell pb-24">
+      <Heading
+        label={pt ? "Formação e desenvolvimento" : "Education and development"}
+        title={n.educationTitle}
+        intro={n.educationIntro}
+      />
+      <div className="education-tracks">
+        {educationTracks[lang].map((track, i) => (
+          <article key={track.title}>
+            <span className="education-number">0{i + 1}</span>
+            <div>
+              <p className="label text-ocean">{track.period}</p>
+              <h2>{track.title}</h2>
+              <h3>{track.institution}</h3>
+              <p>{track.text}</p>
+              <ul>
+                {track.links.map(([label, href]) => (
+                  <li key={href}>
+                    <a className="text-link" href={href}>
+                      {label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="formation-footnote">
+        <p>
+          {pt
+            ? "O histórico completo de cursos, com outras formações em tecnologia, marketing, dados e negócio, está disponível no LinkedIn. Aqui a seleção explica como os estudos se conectam à prática."
+            : "The complete course history, including other technology, marketing, data and business studies, is available on LinkedIn. This selection explains how learning connects with practice."}
+        </p>
+        <a
+          href="https://www.linkedin.com/in/brunobisogni/details/certifications/"
+          className="text-link"
+        >
+          {pt ? "Consultar os certificados" : "Browse certificates"} ↗
+        </a>
+      </div>
+    </section>
+  );
+}
+function Demonstrations({ lang }: { lang: Locale }) {
+  const pt = lang === "pt";
+  return (
+    <section className="shell pb-24">
+      <Heading
+        label={pt ? "Experimente os fluxos" : "Explore the workflows"}
+        title={
+          pt
+            ? "Entre no contexto de cada produto."
+            : "Step into each product’s context."
+        }
+        intro={
+          pt
+            ? "Três demonstrações navegáveis com registros inventados. Explore uma jornada, experimente uma decisão e depois leia o case técnico."
+            : "Three interactive demonstrations with invented records. Explore a journey, try a decision and then read the technical case."
+        }
+      />
+      <div className="demo-catalog">
+        {demoIds.map((id) => {
+          const study = cases[lang].find((x) => x.id === id)!;
+          return (
+            <article key={id}>
+              <Visual study={study} />
+              <div>
+                <p className="label text-ocean">{study.field}</p>
+                <h2>{study.client}</h2>
+                <p>
+                  {id === "periscopio"
+                    ? pt
+                      ? "Troque perfis e clientes fictícios, consulte uma fila e acompanhe as etapas de um caso."
+                      : "Switch fictional tenants and roles, explore a queue and follow case stages."
+                    : id === "iris"
+                      ? pt
+                        ? "Crie um plano fictício, responda a um check-in e simule uma falha de aviso e sua nova tentativa."
+                        : "Create a fictional plan, answer a check-in and simulate a notification failure and retry."
+                      : pt
+                        ? "Busque empresas inventadas, filtre a carteira e abra um dossiê com a origem da informação."
+                        : "Search invented companies, filter a portfolio and open a dossier with data provenance."}
+                </p>
+                <a className="btn" href={demoUrl(lang, id)}>
+                  {pt ? "Abrir demonstração" : "Open demonstration"} ↗
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 function Heading({
@@ -657,6 +785,50 @@ function CasePage({ lang, study }: { lang: Locale; study: CaseStudy }) {
         </div>
       </header>
       <Visual study={study} large />
+      {demoIds.some((x) => x === study.id) && (
+        <aside className="case-demo-callout">
+          <div>
+            <p className="label text-ocean">
+              {lang === "pt"
+                ? "Do contexto à experiência"
+                : "From context to experience"}
+            </p>
+            <h2>
+              {lang === "pt"
+                ? "Explore um fluxo deste produto."
+                : "Explore a workflow from this product."}
+            </h2>
+            <p>
+              {lang === "pt"
+                ? "Demonstração independente com dados fictícios e ações locais."
+                : "An independent demonstration with fictional data and local interactions."}
+            </p>
+          </div>
+          <a className="btn" href={demoUrl(lang, study.id)}>
+            {lang === "pt" ? "Abrir demonstração" : "Open demonstration"} ↗
+          </a>
+        </aside>
+      )}
+      {study.id === "periscopio" && (
+        <figure className="product-context-image">
+          <img
+            src={asset("projects/periscopio-escola.png")}
+            alt={
+              lang === "pt"
+                ? "Material institucional do Periscópio sobre saúde mental na escola"
+                : "Periscópio institutional artwork about school mental health"
+            }
+            width="1024"
+            height="571"
+            loading="lazy"
+          />
+          <figcaption>
+            {lang === "pt"
+              ? "Material de apresentação do projeto."
+              : "Project presentation artwork."}
+          </figcaption>
+        </figure>
+      )}
       <div className="case-body">
         {evolution[lang][study.id] && (
           <section>
@@ -776,10 +948,25 @@ function Resume({ lang }: { lang: Locale }) {
           >
             {c.pdf} ↓
           </a>
+          <a
+            className="btn btn-outline"
+            href={asset(`cv/bruno-bisogni-completo-${lang}.pdf`)}
+            download
+          >
+            {lang === "pt"
+              ? "Baixar trajetória completa"
+              : "Download complete résumé"}{" "}
+            ↓
+          </a>
           <PrintButton label={c.print} />
         </div>
       </header>
       <p className="max-w-4xl text-lg leading-8 text-muted">{cv.summary}</p>
+      <p className="mt-5 text-sm text-muted">
+        {lang === "pt"
+          ? "Os períodos incluem atuações simultâneas. O currículo público reúne a trajetória completa; o PDF de candidatura é uma seleção de duas páginas."
+          : "Some roles overlap. This public résumé covers the complete career; the application PDF is a two-page selection."}
+      </p>
       <section>
         <h2>{c.skills}</h2>
         <ul>
@@ -806,6 +993,33 @@ function Resume({ lang }: { lang: Locale }) {
         </ul>
       </section>
       <section>
+        <h2>
+          {lang === "pt" ? "Liderança comunitária" : "Community leadership"}
+        </h2>
+        <p>
+          {lang === "pt"
+            ? "Presidente do Rotaract Campinas Convivência, de julho de 2023 a agosto de 2025. Uma experiência de organização, relações e atuação comunitária que complementa a liderança profissional."
+            : "President of Rotaract Campinas Convivência, July 2023 to August 2025. Community organization and relationship-building experience complementing professional leadership."}
+        </p>
+      </section>
+      <section>
+        <h2>
+          {lang === "pt"
+            ? "Projetos premiados em equipe"
+            : "Award-winning team projects"}
+        </h2>
+        <ul>
+          {recognitions.map((item) => (
+            <li key={item.name}>
+              <a href={item.url}>
+                {item.name} · {item.award[lang]}
+                {item.year ? ` (${item.year})` : ""}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
         <h2>{c.languages}</h2>
         <p>{cv.languages}</p>
       </section>
@@ -826,6 +1040,31 @@ function Press({ lang }: { lang: Locale }) {
         title={c.press}
         intro={c.pressIntro}
       />
+      <section className="recognition-index">
+        <h2 className="section-title">{narrative[lang].recognitionTitle}</h2>
+        <p>{narrative[lang].recognitionIntro}</p>
+        <div className="recognition-grid">
+          {recognitions.map((item) => (
+            <article key={item.name}>
+              <p className="label text-ocean">
+                {item.year ||
+                  (lang === "pt" ? "Registro no perfil" : "Profile record")}
+              </p>
+              <h3>{item.name}</h3>
+              <strong>{item.award[lang]}</strong>
+              <p>{item.description[lang]}</p>
+              <a className="text-link" href={item.url}>
+                {lang === "pt" ? "Ver registro" : "View record"} ↗
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+      <h2 className="section-title mt-20">
+        {lang === "pt"
+          ? "Matérias e marcos da trajetória"
+          : "Press and career milestones"}
+      </h2>
       <ol className="press-timeline">
         {media.items.map(([year, title, label, detail, sources]) => (
           <li key={title}>
@@ -940,7 +1179,7 @@ function LinkHub({ lang }: { lang: Locale }) {
       <div className="flex items-center gap-5">
         <img
           className="h-20 w-20 rounded-full object-cover"
-          src={asset("images/bruno-bisogni.jpg")}
+          src={asset("images/bruno-palestra.png")}
           alt="Bruno Bisogni"
           width="80"
           height="80"
@@ -967,7 +1206,7 @@ function LinkHub({ lang }: { lang: Locale }) {
           <a
             key={title}
             href={href}
-            className="group flex items-center justify-between gap-5 rounded-xl border border-line bg-white p-5 hover:border-ocean"
+            className="group flex items-center justify-between gap-5 rounded-xl border border-line bg-surface p-5 hover:border-ocean"
           >
             <span>
               <span className="block font-semibold">{title}</span>
@@ -1028,19 +1267,82 @@ function Footer({ lang }: { lang: Locale }) {
   );
 }
 export default async function PortfolioPage({ params }: PageParams) {
-  const { lang, section, study } = resolve((await params).route);
+  const { lang, section, study, demoId } = resolve((await params).route);
   const c = copy[lang];
   return (
     <>
       <a className="skip-link screen-only" href="#content">
         {c.skip}
       </a>
-      <Header lang={lang} section={section} study={study} />
+      <Header lang={lang} section={section} study={study} demoId={demoId} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": ["home", "journey", "resume"].includes(section)
+              ? "ProfilePage"
+              : "WebPage",
+            inLanguage: lang === "pt" ? "pt-BR" : "en",
+            mainEntity: {
+              "@type": "Person",
+              name: "Bruno de Araújo Bisogni",
+              alternateName: "Bruno Bisogni",
+              url: site + `/${lang}/`,
+              image: site + "/images/bruno-palestra.png",
+              jobTitle: resume[lang].title,
+              description: resume[lang].summary,
+              sameAs: [links.linkedin, links.github, links.instagram],
+              knowsAbout: [
+                "Technical leadership",
+                "Software architecture",
+                "Full stack development",
+                "TypeScript",
+                "Node.js",
+                "React",
+                "Next.js",
+                "SQL",
+                "PostgreSQL",
+                "Product development",
+                "Consumer analytics",
+              ],
+              knowsLanguage: ["Portuguese", "English"],
+              homeLocation: {
+                "@type": "Place",
+                name: "Campinas, São Paulo, Brazil",
+              },
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <main id="content">
-        {study ? (
+        {demoId ? (
+          <div className="shell pb-24">
+            <Heading
+              label={
+                lang === "pt"
+                  ? "Demonstração navegável"
+                  : "Interactive demonstration"
+              }
+              title={cases[lang].find((x) => x.id === demoId)!.client}
+              intro={
+                lang === "pt"
+                  ? "Experimente um fluxo com dados de exibição."
+                  : "Explore a workflow using display data."
+              }
+            />
+            <DemoExperience id={demoId} lang={lang} />
+          </div>
+        ) : study ? (
           <CasePage lang={lang} study={study} />
         ) : section === "home" ? (
           <Home lang={lang} />
+        ) : section === "journey" ? (
+          <Journey lang={lang} />
+        ) : section === "education" ? (
+          <Education lang={lang} />
+        ) : section === "demos" ? (
+          <Demonstrations lang={lang} />
         ) : section === "projects" ? (
           <Projects lang={lang} />
         ) : section === "resume" ? (

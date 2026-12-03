@@ -13,19 +13,22 @@ Use Node.js 22 or later. Run `npm ci`, then `npm run dev`. Run `npm run typechec
 ## Content
 
 - `app/portfolio.ts`: typed case studies, navigation, bilingual copy and institution references.
-- `app/history.ts`: résumé and sourced press timeline.
+- `app/history.ts`: complete résumé and sourced press timeline.
+- `app/narrative.ts`: career chapters, education tracks, awards and project identities.
+- `app/demos.tsx`: independent interactive product showcases using synthetic data.
 - `app/[[...route]]/page.tsx`: pages and localized case routes.
 - `app/controls.tsx`: accessible case filters, printing and opt-in video.
 - `app/site.css`: Tailwind theme, reusable components, mobile and print styles.
 - `public/cv/`: downloadable Portuguese and English résumés.
 
-The case selection distinguishes historical professional work from evolving products. Team awards are attributed to teams. Private source code and client data are not included. Illustrations are conceptual, not product screenshots or measured business results.
+The case selection distinguishes historical professional work from evolving products. Team awards are attributed to teams. Private source code and client data are not included. The Periscópio, ÍRIS and Radar showcases are independent portfolio implementations with synthetic records and local state. They do not call product APIs, send messages, use geolocation or persist visitor input, and are not evidence of production behavior.
 
 ## Assets and references
 
 Institution logos identify the specific relationship described alongside each: education, employment or program selection. They do not imply endorsement.
 
-- Professional portrait: public GitHub avatar of [brunodevoceanoazul](https://github.com/brunodevoceanoazul).
+- Speaking photograph and HIVIUM, Sócio do Tabuleiro, Periscópio and ÍRIS assets: supplied by Bruno for this portfolio. Radar mark: project brand asset provided through the authorized repository review. Product brands identify the corresponding case; they do not imply third-party endorsement.
+- Personal monogram: original Bruno Bisogni identity from the earlier portfolio.
 - Rocketseat logo: official [Rocketseat website](https://www.rocketseat.com.br/) and its Sanity CDN asset.
 - Founder Institute logo: official [Founder Institute website](https://fi.co/).
 - wtime logo: official [wtime website](https://wtime.com.br/).
@@ -36,4 +39,6 @@ No analytics or tracking cookies are included. External video loads only after a
 
 ## December 2026 revision
 
-Technical leadership/full stack positioning, résumé PDFs in Portuguese and English, updated authentication and SQL case evidence, a historical Like a Bus prototype case, and a bilingual `/pt/links/` / `/en/links/` contact hub.
+Dark green identity, original product marks and speaking photograph; career narrative from bilingual support in 2010 through consulting, leadership, business, data and product engineering; eight case studies; three bilingual interactive demonstrations; applied education and ongoing Estudos Teóricos Psicanalíticos e Sociais studies; public award references; concise and complete résumé PDFs; bilingual contact hub. Work with teams and delivery partners is attributed explicitly.
+
+Metadata includes localized canonical and alternate URLs, a sitemap and visible-content-aligned structured data. `llms.txt` is an optional reading summary, not a claim of AI search ranking.

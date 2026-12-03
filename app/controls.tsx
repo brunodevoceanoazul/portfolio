@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { projectIdentity } from "./narrative";
 import { asset, caseUrl, type CaseStudy, type Locale } from "./portfolio";
 
 export function PrintButton({ label }: { label: string }) {
@@ -81,8 +82,18 @@ export function CaseIndex({
             href={caseUrl(lang, item.id)}
             key={item.id}
           >
-            <span className="label text-muted">
-              {String(index + 1).padStart(2, "0")}
+            <span className="case-index-logo">
+              {projectIdentity[item.id]?.image ? (
+                <img
+                  src={asset(projectIdentity[item.id].image!)}
+                  alt={item.client}
+                  width="100"
+                  height="90"
+                  loading="lazy"
+                />
+              ) : (
+                String(index + 1).padStart(2, "0")
+              )}
             </span>
             <div>
               <p className="label mb-3 text-ocean">{item.field}</p>

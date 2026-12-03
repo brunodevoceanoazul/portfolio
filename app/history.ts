@@ -2,7 +2,7 @@ export const resume = {
   pt: {
     title: "Tech Lead | Desenvolvedor Full Stack Sênior",
     summary:
-      "Desenvolvedor full stack e líder técnico com trajetória em tecnologia, produto e dados desde 2014. Conecto requisitos de negócio à arquitetura, implementação e evolução de aplicações web. Experiência recente com TypeScript/Node.js, React/Next.js, PostgreSQL, APIs e integrações de IA, em colaboração com especialistas e equipes de produto. Trago também execução em SQL/BigQuery, análise de consumo e liderança de entregas em logística, varejo e comunidades.",
+      "Minha trajetória profissional começou em suporte bilíngue em 2010 e evoluiu por consultoria web, liderança de tecnologia, finanças, comércio digital, produto e análise de dados. Hoje conecto esse repertório à engenharia full stack: TypeScript/Node.js, React/Next.js, PostgreSQL, APIs e integrações com Python e IA. Trabalho na tradução entre necessidades de negócio, especialistas e decisões técnicas, com experiência em saúde e educação, segurança pessoal, logística, varejo e comunidades.",
     skills: [
       "Backend e APIs · TypeScript, JavaScript, Node.js, NestJS, Fastify, Python/FastAPI, APIs REST, integrações e monólitos modulares.",
       "Frontend e dados · React, Next.js, Tailwind CSS, PostgreSQL, Drizzle, SQLAlchemy, SQL avançado, Google BigQuery e Power BI.",
@@ -46,21 +46,41 @@ export const resume = {
         "Desenhei a integração da plataforma com uma rede varejista e gerenciei o time de implementação.",
       ],
       [
-        "Histórico anterior",
-        "Trajetória anterior: ABCE Service / Social Ball (2014-2016), com liderança de time técnico e transição de canais offline para digitais; VirtualLight e outras atuações em e-commerce, marketing, SEO e gestão antes de 2019.",
+        "VirtualLight · CFO e Business Lead | mai. 2017 – fev. 2018",
+        "Gestão financeira, relacionamento com investidores e coordenação de produto e vendas. Definição e leitura de métricas para conectar negócio e prioridades de execução.",
+      ],
+      [
+        "ABCE Service / Social Ball · CTO e CMO | mar. 2014 – out. 2016",
+        "Liderança do time de tecnologia e conexão com marketing e relacionamento com o mercado. Condução do projeto Social Ball e de sua landing page de captação para o lançamento.",
+      ],
+      [
+        "bbisogni consult internet · Fundador e PMO | jan. 2011 – dez. 2014",
+        "Consultoria e gestão de projetos web para pequenos e médios negócios, do escopo à entrega, com organização de prazos e relacionamento com clientes.",
+      ],
+      [
+        "Vivara · Analista de suporte bilíngue | dez. 2010 – fev. 2011",
+        "Suporte remoto à rede de lojas em sistema de gestão TOTVS, pontos de venda e conectividade. Tratamento de backlog e continuidade da operação.",
+      ],
+      [
+        "Asyst International · Analista de suporte bilíngue N2 | abr. – jul. 2010",
+        "Suporte corporativo em operação 24/7, incidentes, backlog e atendimento a executivos no exterior com sistemas e conectividade.",
       ],
     ],
     qualifications: [
       "Formação Node.js - Rocketseat.",
       "Founder Institute - empreendedorismo e Advisor Lab.",
       "Liderança de Produto - Escola DNC; Salesforce Development - FIAP (formação complementar).",
+      "Full Cycle · REST e Níveis de Maturidade (2026), Fundamentos de Arquitetura e SOLID Express (2023), Docker (2022).",
+      "FI Leadership Lab e Founder Advisor Lab · 2024; Imersão advisor · Investidores.vc, 2025.",
+      "ComSchool · gestão de e-commerce, marketing e Analytics/Data Studio/Tag Manager (2020).",
+      "Estudos Teóricos Psicanalíticos e Sociais · em andamento, EAD.",
     ],
     languages: "Português nativo | Inglês fluente.",
   },
   en: {
     title: "Tech Lead | Senior Full Stack Developer",
     summary:
-      "Full stack developer and technical lead with a career spanning technology, product and data since 2014. Connects business requirements with application architecture, implementation and evolution. Recent work includes TypeScript/Node.js, React/Next.js, PostgreSQL, APIs and AI integrations, working with domain specialists and product teams. Also brings hands-on SQL/BigQuery consumer analysis and delivery leadership in logistics, retail and communities.",
+      "My career began in bilingual support in 2010 and developed through web consulting, technology leadership, finance, digital commerce, product and data analysis. I connect that perspective with full stack engineering: TypeScript/Node.js, React/Next.js, PostgreSQL, APIs and Python/AI integrations. My work translates between business needs, domain specialists and engineering decisions across healthcare/education, personal safety, logistics, retail and communities.",
     skills: [
       "Backend and APIs · TypeScript, JavaScript, Node.js, NestJS, Fastify, Python/FastAPI, REST APIs, integrations and modular monoliths.",
       "Frontend and data · React, Next.js, Tailwind CSS, PostgreSQL, Drizzle, SQLAlchemy, advanced SQL, Google BigQuery and Power BI.",
@@ -104,14 +124,34 @@ export const resume = {
         "Designed platform integration with a retail chain and managed the implementation team.",
       ],
       [
-        "Earlier experience",
-        "Earlier experience: ABCE Service / Social Ball (2014-2016), leading a technical team and transitioning offline channels to digital; earlier e-commerce, marketing, SEO and management work at VirtualLight and other initiatives.",
+        "VirtualLight · CFO and Business Lead | May 2017 – Feb 2018",
+        "Finance, investor relationships and product/sales coordination. Defined and interpreted metrics to connect business context with execution priorities.",
+      ],
+      [
+        "ABCE Service / Social Ball · CTO and CMO | Mar 2014 – Oct 2016",
+        "Led the technology team and connected engineering with marketing and market relationships. Led Social Ball and its launch lead-capture landing page.",
+      ],
+      [
+        "bbisogni consult internet · Founder and PMO | Jan 2011 – Dec 2014",
+        "Web consulting and project management for small and medium businesses, from scope to delivery, including schedules and client relationships.",
+      ],
+      [
+        "Vivara · Bilingual Support Analyst | Dec 2010 – Feb 2011",
+        "Remote support for the store network across TOTVS management systems, points of sale and connectivity. Backlog handling and operational continuity.",
+      ],
+      [
+        "Asyst International · Bilingual L2 Support Analyst | Apr – Jul 2010",
+        "Corporate support in a 24/7 operation, incident/backlog handling and support for executives abroad using business systems and connectivity.",
       ],
     ],
     qualifications: [
       "Node.js training program - Rocketseat.",
       "Founder Institute - entrepreneurship program and Advisor Lab.",
       "Product Leadership - Escola DNC; Salesforce Development - FIAP (continuing education).",
+      "Full Cycle · REST maturity (2026), Software Architecture Fundamentals and SOLID Express (2023), Docker (2022).",
+      "FI Leadership Lab and Founder Advisor Lab · 2024; advisor immersion · Investidores.vc, 2025.",
+      "ComSchool · e-commerce, marketing and Analytics/Data Studio/Tag Manager (2020).",
+      "Estudos Teóricos Psicanalíticos e Sociais · ongoing distance-learning studies.",
     ],
     languages: "Portuguese: native | English: fluent.",
   },

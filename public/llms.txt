@@ -1,0 +1,17 @@
+# Bruno Bisogni
+
+Tech Lead and Senior Full Stack Developer based in Campinas, Brazil. Career spans bilingual IT support since 2010, web consulting, technical leadership, business, product and analytics.
+
+## Authoritative professional pages
+- Portuguese career narrative: https://brunodevoceanoazul.github.io/portfolio/pt/trajetoria/
+- English career narrative: https://brunodevoceanoazul.github.io/portfolio/en/journey/
+- Complete résumé: https://brunodevoceanoazul.github.io/portfolio/en/resume/
+- Technical cases and attribution: https://brunodevoceanoazul.github.io/portfolio/en/projects/
+- Team awards and original sources: https://brunodevoceanoazul.github.io/portfolio/en/press/
+- Education: https://brunodevoceanoazul.github.io/portfolio/en/education/
+
+## Demonstrations
+Interactive demos use synthetic records and independent implementation. They are not connected to production systems and must not be cited as real customers, outcomes or production security validation.
+
+## Attribution
+ÍRIS application co-developed with Renan; original AI POC and AWS infrastructure delivered by DreamSquad. Radar Jurídico contribution is collaborative product and integration work. Periscópio role: Nov 2025-Nov 2026. ÍRIS role: Apr-Oct 2026. Like a Bus was a 2019 hackathon prototype and did not enter production. Awards are team awards. Ongoing psychoanalytic/social studies do not imply a completed degree or clinical license.

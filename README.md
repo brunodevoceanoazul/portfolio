@@ -1,39 +1,39 @@
-# Bruno Bisogni · Senior Software Developer
+# Bruno Bisogni · Portfolio
 
-Complete source code for my bilingual portfolio. The site introduces my product engineering experience, technical case studies, résumé, data analysis sample, and team awards.
+Bilingual professional portfolio built with **Next.js, TypeScript/TSX and Tailwind CSS**. Case studies connect the business problem, my contribution, engineering decisions, and experience gained.
 
-[Português](https://brunodevoceanoazul.github.io/portfolio/pt/) · [English](https://brunodevoceanoazul.github.io/portfolio/en/) · [Résumé](https://brunodevoceanoazul.github.io/portfolio/en/resume/) · [LinkedIn](https://www.linkedin.com/in/brunobisogni/)
+[Português](https://brunodevoceanoazul.github.io/portfolio/pt/) · [English](https://brunodevoceanoazul.github.io/portfolio/en/) · [Case studies](https://brunodevoceanoazul.github.io/portfolio/en/projects/) · [Résumé](https://brunodevoceanoazul.github.io/portfolio/en/resume/)
 
-## Review the implementation
+## Development
 
-| Area | Source |
-| --- | --- |
-| Portuguese and English content | [app/content.js](app/content.js) |
-| Static routes, locale metadata, page components | [app/[[...route]]/page.js](app/%5B%5B...route%5D%5D/page.js) |
-| Document language and shared stylesheet | [app/[[...route]]/layout.js](app/%5B%5B...route%5D%5D/layout.js) |
-| Print action and on-demand video | [app/controls.js](app/controls.js) |
-| Responsive layout and print styles | [app/site.css](app/site.css) |
-| GitHub Pages build and deployment | [.github/workflows/pages.yml](.github/workflows/pages.yml) |
+Use Node.js 22 or later. Run `npm ci`, then `npm run dev`. Run `npm run typecheck` and `npm run build` before publishing. The build exports a static site to `out/`; GitHub Actions publishes it to GitHub Pages with the repository base path.
 
-## Run locally
+`npm run format` formats the source. `npm run build` uses the supported webpack build to avoid local Turbopack process restrictions during CSS processing.
 
-Use Node.js 22 or newer.
+## Content
 
-```sh
-npm ci
-npm run dev
-```
+- `app/portfolio.ts`: typed case studies, navigation, bilingual copy and institution references.
+- `app/history.ts`: résumé and sourced press timeline.
+- `app/[[...route]]/page.tsx`: pages and localized case routes.
+- `app/controls.tsx`: accessible case filters, printing and opt-in video.
+- `app/site.css`: Tailwind theme, reusable components, mobile and print styles.
+- `public/cv/`: downloadable Portuguese and English résumés.
 
-Open the URL printed by Next.js. To build the static site:
+The case selection distinguishes historical professional work from evolving products. Team awards are attributed to teams. Private source code and client data are not included. Illustrations are conceptual, not product screenshots or measured business results.
 
-```sh
-npm run build
-```
+## Assets and references
 
-The export is written to `out/`. For GitHub Pages, select **GitHub Actions** as the publishing source. The workflow uses the repository base path during the build.
+Institution logos identify the specific relationship described alongside each: education, employment or program selection. They do not imply endorsement.
 
-## Add a project
+- Professional portrait: public GitHub avatar of [brunodevoceanoazul](https://github.com/brunodevoceanoazul).
+- Rocketseat logo: official [Rocketseat website](https://www.rocketseat.com.br/) and its Sanity CDN asset.
+- Founder Institute logo: official [Founder Institute website](https://fi.co/).
+- wtime logo: official [wtime website](https://wtime.com.br/).
+- Sebrae for Startups logo: official [Sebrae for Startups website](https://sebraeforstartups.sebraesp.com.br/); HIVIUM selection links to the official program list.
+- Manrope: [Google Fonts](https://github.com/google/fonts/tree/main/ofl/manrope), distributed under the SIL Open Font License included in `public/fonts/OFL.txt`.
 
-Edit both languages in `app/content.js`, add a link in `projectLinks`, and classify the case in the Projects component. Include your role, the implemented scope, technologies, and a suitable public reference. Runnable personal projects should include setup instructions and links to implementation commits.
+No analytics or tracking cookies are included. External video loads only after a visitor chooses to open it.
 
-Professional product cases use public descriptions. The data analysis sample is explicitly labeled synthetic.
+## December 2026 revision
+
+Technical leadership/full stack positioning, résumé PDFs in Portuguese and English, updated authentication and SQL case evidence, a historical Like a Bus prototype case, and a bilingual `/pt/links/` / `/en/links/` contact hub.

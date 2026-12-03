@@ -1,7 +1,7 @@
-const basePath = process.env.PAGES_BASE_PATH || '';
+const basePath = process.env.PAGES_BASE_PATH || "";
 
 export default {
-  output: 'export',
+  output: "export",
   trailingSlash: true,
   basePath,
   env: { NEXT_PUBLIC_BASE_PATH: basePath },

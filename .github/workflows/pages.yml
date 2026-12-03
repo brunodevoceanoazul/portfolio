@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'app/**'
+      - 'public/**'
+      - 'postcss.config.mjs'
+      - 'tsconfig.json'
       - 'package*.json'
       - 'next.config.mjs'
       - '.github/workflows/pages.yml'
